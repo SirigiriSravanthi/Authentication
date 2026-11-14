@@ -36,7 +36,8 @@ class Settings(BaseSettings):
     TEST_DB_NAME: str = "auth_test_db"
 
     # CORS Configuration
-    CORS_ORIGINS: str = "http://localhost:3000,http://127.0.0.1:3000"
+    CORS_ORIGINS: str = "http://localhost:3000,http://127.0.0.1:3000,null"
+    CORS_ORIGIN_REGEX: str = r"^https?://(localhost|127\.0\.0\.1)(:[0-9]+)?$"
 
     model_config = SettingsConfigDict(
         env_file=".env",
@@ -48,7 +49,10 @@ class Settings(BaseSettings):
     @computed_field
     @property
     def cors_origins_list(self) -> List[str]:
-        return [origin.strip() for origin in self.CORS_ORIGINS.split(",") if origin.strip()]
+        origins = [origin.strip() for origin in self.CORS_ORIGINS.split(",") if origin.strip()]
+        if "null" not in origins:
+            origins.append("null")
+        return origins
 
     @computed_field
     @property
