@@ -4,7 +4,8 @@
  * unified error extraction, and transparent token refresh retries.
  */
 
-const API_BASE_URL = window.API_BASE_URL || 'http://localhost:8000/api/v1';
+const defaultHost = (typeof window !== 'undefined' && window.location.hostname) ? window.location.hostname : 'localhost';
+const API_BASE_URL = window.API_BASE_URL || `http://${defaultHost}:8000/api/v1`;
 
 export class ApiError extends Error {
   constructor(message, status, data = null) {
