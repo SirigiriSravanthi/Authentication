@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design System & Component Showcase | Auth App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layouts.css">
+  <style>
+    .showcase-section {
+      margin-bottom: var(--space-12);
+      padding-bottom: var(--space-8);
+      border-bottom: 1px solid var(--color-neutral-200);
+    }
+    .showcase-title {
+      font-size: var(--font-size-xl);
+      margin-bottom: var(--space-4);
+      color: var(--color-neutral-900);
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: var(--space-4);
+    }
+    .swatch {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--color-neutral-200);
+      box-shadow: var(--shadow-xs);
+    }
+    .swatch-color {
+      height: 60px;
+    }
+    .swatch-meta {
+      padding: var(--space-2);
+      background: #fff;
+      font-size: var(--font-size-xs);
+    }
+    .swatch-name { font-weight: var(--font-weight-semibold); color: var(--color-neutral-800); }
+    .swatch-hex  { color: var(--color-neutral-500); }
+    .component-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-4);
+      align-items: center;
+      margin-bottom: var(--space-4);
+    }
+  </style>
+</head>
+<body style="background-color: var(--color-neutral-50); padding: var(--space-8) 0;">
+
+  <div class="container container-md">
+    <header style="margin-bottom: var(--space-8);">
+      <div class="badge badge-primary" style="margin-bottom: var(--space-2);">Design System v1.0</div>
+      <h1 style="font-size: var(--font-size-3xl); margin-bottom: var(--space-2);">Production UI Design System</h1>
+      <p style="color: var(--color-neutral-500);">Centralized design tokens, accessible components, and reusable styles for the Authentication web application.</p>
+    </header>
+
+    <!-- SECTION 1: COLOR PALETTE -->
+    <section class="showcase-section">
+      <h2 class="showcase-title">1. Brand & Neutral Color Tokens</h2>
+      <div class="swatch-grid">
+        <div class="swatch">
+          <div class="swatch-color" style="background: var(--color-primary-500);"></div>
+          <div class="swatch-meta"><div class="swatch-name">Primary 500</div><div class="swatch-hex">#6366f1</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: var(--color-primary-600);"></div>
+          <div class="swatch-meta"><div class="swatch-name">Primary 600</div><div class="swatch-hex">#4f46e5</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: var(--color-primary-700);"></div>
+          <div class="swatch-meta"><div class="swatch-name">Primary 700</div><div class="swatch-hex">#4338ca</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: var(--color-neutral-900);"></div>
+          <div class="swatch-meta"><div class="swatch-name">Neutral 900</div><div class="swatch-hex">#0f172a</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: var(--color-neutral-600);"></div>
+          <div class="swatch-meta"><div class="swatch-name">Neutral 600</div><div class="swatch-hex">#475569</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: var(--color-neutral-200);"></div>
+          <div class="swatch-meta"><div class="swatch-name">Border 200</div><div class="swatch-hex">#e2e8f0</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: var(--color-success-500);"></div>
+          <div class="swatch-meta"><div class="swatch-name">Success</div><div class="swatch-hex">#10b981</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: var(--color-danger-500);"></div>
+          <div class="swatch-meta"><div class="swatch-name">Danger</div><div class="swatch-hex">#ef4444</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: BUTTONS -->
+    <section class="showcase-section">
+      <h2 class="showcase-title">2. Buttons & Interaction States</h2>
+      <div class="component-row">
+        <button type="button" class="btn btn-primary">Primary Button</button>
+        <button type="button" class="btn btn-secondary">Secondary</button>
+        <button type="button" class="btn btn-outline">Outline</button>
+        <button type="button" class="btn btn-danger">Danger Action</button>
+        <button type="button" class="btn btn-primary" disabled>Disabled</button>
+      </div>
+      <div class="component-row">
+        <button type="button" class="btn btn-primary btn-sm">Small Button</button>
+        <button type="button" class="btn btn-primary">Default Size</button>
+        <button type="button" class="btn btn-primary btn-lg">Large Button</button>
+        <button type="button" class="btn btn-primary is-loading" aria-label="Loading">
+          <span class="btn-spinner" style="display:block;"></span>
+          Hidden While Loading
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 3: FORM CONTROLS -->
+    <section class="showcase-section">
+      <h2 class="showcase-title">3. Form Fields, Validation & Password Toggle</h2>
+      <div style="max-width: 420px;">
+        <!-- Normal Input -->
+        <div class="form-group">
+          <label class="form-label" for="demo-email">Email Address</label>
+          <input type="email" id="demo-email" class="input-field" placeholder="alex@company.com">
+          <span class="form-hint">We will never share your email address.</span>
+        </div>
+
+        <!-- Invalid Input State -->
+        <div class="form-group">
+          <label class="form-label" for="demo-invalid">Username (Invalid State)</label>
+          <input type="text" id="demo-invalid" class="input-field is-invalid" value="usr!">
+          <div class="input-error-msg">
+            <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+            </svg>
+            Username can only contain alphanumeric characters and underscores.
+          </div>
+        </div>
+
+        <!-- Password Field with Toggle and Strength Indicator -->
+        <div class="form-group">
+          <label class="form-label" for="demo-password">Password</label>
+          <div class="input-wrapper">
+            <input type="password" id="demo-password" class="input-field" placeholder="Enter a secure password">
+            <button type="button" class="password-toggle-btn" id="demo-toggle" aria-label="Toggle password visibility">
+              <svg id="eye-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+          <!-- Strength Meter -->
+          <div class="strength-meter">
+            <div class="strength-segment" id="seg-1"></div>
+            <div class="strength-segment" id="seg-2"></div>
+            <div class="strength-segment" id="seg-3"></div>
+            <div class="strength-segment" id="seg-4"></div>
+          </div>
+          <div class="strength-label" id="strength-text">Password strength: Enter password</div>
+        </div>
+
+        <!-- Checkbox -->
+        <label class="checkbox-group" style="margin-top: var(--space-4);">
+          <input type="checkbox" class="checkbox-input" checked>
+          <span class="checkbox-label">Remember my login on this device</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- SECTION 4: ALERTS & NOTIFICATIONS -->
+    <section class="showcase-section">
+      <h2 class="showcase-title">4. Alerts & Notifications</h2>
+      <div class="alert alert-success">
+        <svg class="alert-icon" viewBox="0 0 20 20" fill="currentColor">
+          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+        </svg>
+        <div><strong>Account verified!</strong> You can now log into your account with your credentials.</div>
+      </div>
+
+      <div class="alert alert-danger">
+        <svg class="alert-icon" viewBox="0 0 20 20" fill="currentColor">
+          <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+        </svg>
+        <div><strong>Authentication failed:</strong> Invalid email or password. Please verify your credentials and try again.</div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: CARD ELEVATION -->
+    <section class="showcase-section">
+      <h2 class="showcase-title">5. Surface & Card Elevation</h2>
+      <div class="card" style="max-width: 400px;">
+        <h3 style="font-size: var(--font-size-base); margin-bottom: var(--space-2);">Profile Overview</h3>
+        <p style="font-size: var(--font-size-sm); color: var(--color-neutral-600); margin-bottom: var(--space-4);">
+          Card components use subtle borders, neutral white surfaces, and layered diffusion shadows.
+        </p>
+        <button type="button" class="btn btn-secondary btn-sm">Edit Details</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Live interactive demonstration of password visibility toggle
+    const toggleBtn = document.getElementById('demo-toggle');
+    const pwdInput = document.getElementById('demo-password');
+    const eyeIcon = document.getElementById('eye-icon');
+
+    toggleBtn.addEventListener('click', () => {
+      const isPassword = pwdInput.type === 'password';
+      pwdInput.type = isPassword ? 'text' : 'password';
+      eyeIcon.innerHTML = isPassword
+        ? '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>'
+        : '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>';
+    });
+
+    // Live password strength indicator demo
+    pwdInput.addEventListener('input', (e) => {
+      const val = e.target.value;
+      const seg1 = document.getElementById('seg-1');
+      const seg2 = document.getElementById('seg-2');
+      const seg3 = document.getElementById('seg-3');
+      const seg4 = document.getElementById('seg-4');
+      const label = document.getElementById('strength-text');
+
+      // Reset classes
+      [seg1, seg2, seg3, seg4].forEach(s => s.className = 'strength-segment');
+
+      if (!val) {
+        label.textContent = 'Password strength: Enter password';
+        return;
+      }
+
+      let score = 0;
+      if (val.length >= 8) score++;
+      if (/[A-Z]/.test(val) && /[a-z]/.test(val)) score++;
+      if (/[0-9]/.test(val)) score++;
+      if (/[^A-Za-z0-9]/.test(val)) score++;
+
+      if (score === 1) {
+        seg1.classList.add('active-weak');
+        label.textContent = 'Password strength: Weak';
+      } else if (score === 2) {
+        seg1.classList.add('active-fair');
+        seg2.classList.add('active-fair');
+        label.textContent = 'Password strength: Fair';
+      } else if (score === 3) {
+        seg1.classList.add('active-good');
+        seg2.classList.add('active-good');
+        seg3.classList.add('active-good');
+        label.textContent = 'Password strength: Good';
+      } else if (score >= 4) {
+        seg1.classList.add('active-strong');
+        seg2.classList.add('active-strong');
+        seg3.classList.add('active-strong');
+        seg4.classList.add('active-strong');
+        label.textContent = 'Password strength: Strong';
+      }
+    });
+  </script>
+</body>
+</html>
