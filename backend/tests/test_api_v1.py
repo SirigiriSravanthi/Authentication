@@ -64,8 +64,16 @@ def test_register_weak_password_fails(client):
 
 def test_login_endpoint(client):
     """Test login endpoint returns 200 OK and auth response."""
+    # Register user first so they exist in database
+    client.post("/api/v1/auth/register", json={
+        "full_name": "Test User",
+        "username": "login_testuser",
+        "email": "login_test@example.com",
+        "password": "Password123!"
+    })
+
     payload = {
-        "identity": "testuser",
+        "identity": "login_testuser",
         "password": "Password123!",
         "remember_me": True
     }
@@ -85,8 +93,19 @@ def test_logout_endpoint(client):
 
 def test_get_current_user_profile(client):
     """Test current user profile endpoint."""
+    client.post("/api/v1/auth/register", json={
+        "full_name": "Profile User",
+        "username": "profile_user",
+        "email": "profile@example.com",
+        "password": "Password123!"
+    })
+    client.post("/api/v1/auth/login", json={
+        "identity": "profile_user",
+        "password": "Password123!"
+    })
+
     response = client.get("/api/v1/auth/me")
     assert response.status_code == status.HTTP_200_OK
     data = response.json()
-    assert "email" in data
-    assert "username" in data
+    assert data["email"] == "profile@example.com"
+    assert data["username"] == "profile_user"
