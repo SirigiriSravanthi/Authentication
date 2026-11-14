@@ -1,0 +1,105 @@
+/**
+ * Centralized API Client
+ * Wraps window.fetch to handle baseUrl, headers, HTTP-only cookie credentials,
+ * and unified error extraction.
+ */
+
+const API_BASE_URL = window.API_BASE_URL || 'http://localhost:8000/api/v1';
+
+export class ApiError extends Error {
+  constructor(message, status, data = null) {
+    super(message);
+    this.name = 'ApiError';
+    this.status = status;
+    this.data = data;
+  }
+}
+
+class ApiClient {
+  constructor(baseUrl = API_BASE_URL) {
+    this.baseUrl = baseUrl;
+  }
+
+  /**
+   * Internal core fetch request wrapper
+   */
+  async request(endpoint, options = {}) {
+    const url = `${this.baseUrl}${endpoint.startsWith('/') ? endpoint : `/${endpoint}`}`;
+
+    const defaultHeaders = {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json',
+      'X-Requested-With': 'XMLHttpRequest' // Helps CSRF defense
+    };
+
+    const config = {
+      ...options,
+      headers: {
+        ...defaultHeaders,
+        ...(options.headers || {})
+      },
+      // Essential: sends and receives HttpOnly cookies
+      credentials: 'include'
+    };
+
+    if (config.body && typeof config.body === 'object') {
+      config.body = JSON.stringify(config.body);
+    }
+
+    try {
+      const response = await fetch(url, config);
+      
+      // Parse JSON response if present
+      let data = null;
+      const contentType = response.headers.get('content-type');
+      if (contentType && contentType.includes('application/json')) {
+        data = await response.json();
+      }
+
+      if (!response.ok) {
+        // FastAPI validation errors return detail as string or array of objects
+        let errorMsg = 'An unexpected error occurred. Please try again.';
+        if (data) {
+          if (typeof data.detail === 'string') {
+            errorMsg = data.detail;
+          } else if (Array.isArray(data.detail) && data.detail.length > 0) {
+            errorMsg = data.detail.map(d => d.msg || d.message).join(', ');
+          } else if (data.message) {
+            errorMsg = data.message;
+          }
+        }
+        throw new ApiError(errorMsg, response.status, data);
+      }
+
+      return data;
+    } catch (err) {
+      if (err instanceof ApiError) {
+        throw err;
+      }
+      // Network failure or CORS block
+      throw new ApiError(
+        'Unable to connect to the server. Please verify the backend is running.',
+        0,
+        { originalError: err.message }
+      );
+    }
+  }
+
+  get(endpoint, options = {}) {
+    return this.request(endpoint, { ...options, method: 'GET' });
+  }
+
+  post(endpoint, body, options = {}) {
+    return this.request(endpoint, { ...options, method: 'POST', body });
+  }
+
+  put(endpoint, body, options = {}) {
+    return this.request(endpoint, { ...options, method: 'PUT', body });
+  }
+
+  delete(endpoint, options = {}) {
+    return this.request(endpoint, { ...options, method: 'DELETE' });
+  }
+}
+
+export const api = new ApiClient();
