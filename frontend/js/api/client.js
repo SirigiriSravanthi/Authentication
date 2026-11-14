@@ -1,7 +1,7 @@
 /**
  * Centralized API Client
  * Wraps window.fetch to handle baseUrl, headers, HTTP-only cookie credentials,
- * and unified error extraction.
+ * unified error extraction, and transparent token refresh retries.
  */
 
 const API_BASE_URL = window.API_BASE_URL || 'http://localhost:8000/api/v1';
@@ -18,10 +18,11 @@ export class ApiError extends Error {
 class ApiClient {
   constructor(baseUrl = API_BASE_URL) {
     this.baseUrl = baseUrl;
+    this._isRefreshing = false;
   }
 
   /**
-   * Internal core fetch request wrapper
+   * Internal core fetch request wrapper with automatic 401 token refresh retry
    */
   async request(endpoint, options = {}) {
     const url = `${this.baseUrl}${endpoint.startsWith('/') ? endpoint : `/${endpoint}`}`;
@@ -48,7 +49,33 @@ class ApiClient {
 
     try {
       const response = await fetch(url, config);
-      
+
+      // Handle 401 Unauthorized with Transparent Token Refresh Retry
+      const isAuthEndpoint = endpoint.includes('/auth/login') ||
+                             endpoint.includes('/auth/register') ||
+                             endpoint.includes('/auth/refresh');
+
+      if (response.status === 401 && !options._isRetry && !isAuthEndpoint) {
+        try {
+          // Attempt silent token rotation
+          const refreshResp = await fetch(`${this.baseUrl}/auth/refresh`, {
+            method: 'POST',
+            credentials: 'include',
+            headers: defaultHeaders
+          });
+
+          if (refreshResp.ok) {
+            // Token refreshed: retry the original request with _isRetry flag
+            return await this.request(endpoint, { ...options, _isRetry: true });
+          } else {
+            // Refresh token expired or revoked: clear local user cache
+            localStorage.removeItem('auth_user_cache');
+          }
+        } catch {
+          localStorage.removeItem('auth_user_cache');
+        }
+      }
+
       // Parse JSON response if present
       let data = null;
       const contentType = response.headers.get('content-type');
@@ -57,13 +84,12 @@ class ApiClient {
       }
 
       if (!response.ok) {
-        // FastAPI validation errors return detail as string or array of objects
         let errorMsg = 'An unexpected error occurred. Please try again.';
         if (data) {
           if (typeof data.detail === 'string') {
             errorMsg = data.detail;
           } else if (Array.isArray(data.detail) && data.detail.length > 0) {
-            errorMsg = data.detail.map(d => d.msg || d.message).join(', ');
+            errorMsg = data.detail.map(d => d.msg || d.message || d.field).join(', ');
           } else if (data.message) {
             errorMsg = data.message;
           }
@@ -76,9 +102,9 @@ class ApiClient {
       if (err instanceof ApiError) {
         throw err;
       }
-      // Network failure or CORS block
+      // Network failure or backend down
       throw new ApiError(
-        'Unable to connect to the server. Please verify the backend is running.',
+        'Unable to connect to the backend server. Please verify FastAPI is running at ' + this.baseUrl,
         0,
         { originalError: err.message }
       );
