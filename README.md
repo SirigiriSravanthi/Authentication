@@ -193,3 +193,5 @@ $env:PYTHONPATH="backend"
 - `backend/tests/test_e2e_flow.py`: **1 Test** (Full end-to-end user lifecycle test)
 
 **Test Status: 48 passed (100% passing).**
+python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+python -m http.server 3000 --directory frontend

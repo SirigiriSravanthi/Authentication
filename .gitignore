@@ -44,3 +44,8 @@ htmlcov/
 *~
 .DS_Store
 Thumbs.db
+
+# Local documentation files
+COMPLETE_CHAT_TRANSCRIPT.html
+COMPLETE_CHAT_TRANSCRIPT.md
+document.pdf
